@@ -50,7 +50,7 @@ function extractErrorInformation (error: Record<'message', string>) {
     }
 
     return data as Record<string, unknown>
-  } catch (err) {
+  } catch {
     throw new Error('Unable to extract API error data')
   }
 }
@@ -98,7 +98,7 @@ export function formatLogMessageOneLine<
     }
 
     return `${logMessage.error.name}: ${errorOutput.join(' - ')}`
-  } catch (err) {
+  } catch {
     // Fallback for errors without API information
     return logMessage.error.toString().replace(/\s+/g, ' ')
   }
@@ -120,7 +120,7 @@ export function formatLogMessageLogfile (logMessage: Record<string, unknown>) {
       const errorOutput = { ...formattedError, data } as Partial<Error>
       delete errorOutput.message
       formattedError = errorOutput
-    } catch (err) {
+    } catch {
       // Fallback for errors without API information
       if ('stack' in formattedError && formattedError.stack) {
         const stacktrace = formattedError.stack.toString().split(/\n +at /)
