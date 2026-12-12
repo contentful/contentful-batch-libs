@@ -45,7 +45,7 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "contentful": "^11.12.1",
     "contentful-management": "^12.3.0",
-    "cz-conventional-changelog": "^3.3.0",
+    "cz-conventional-changelog": "^6.0.0",
     "eslint": "^8.51.0",
     "eslint-config-standard": "^17.1.0",
     "eslint-plugin-import": "^2.32.0",
